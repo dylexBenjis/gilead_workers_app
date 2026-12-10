@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Debug builds only. Lets the app call the admin-portal dev server over plain HTTP at
+  http://localhost:3000, forwarded to your Mac with:  adb reverse tcp:3000 tcp:3000
+  Release builds use the Android default (HTTPS only).
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+    </domain-config>
+</network-security-config>

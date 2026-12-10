@@ -1,0 +1,41 @@
+rules_version = '2';
+
+// The worker app only touches Firestore directly to create its own profile
+// (users/{uid}). Everything else goes through the admin-portal API, which uses
+// the Admin SDK and is not affected by these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    match /users/{uid} {
+      allow read: if isOwner(uid);
+
+      // A worker creates their own profile once. They can't pre-load shift
+      // history, and uid/email must match their sign-in account.
+      allow create: if isOwner(uid)
+        && request.resource.data.get('uid', uid) == uid
+        && request.resource.data.get('email', request.auth.token.email) == request.auth.token.email
+        && request.resource.data.get('nextShifts', []).size() == 0
+        && request.resource.data.get('pastShifts', []).size() == 0;
+
+      // Profile edits can't touch fields the server manages.
+      allow update: if isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['uid', 'email', 'nextShifts', 'pastShifts']);
+
+      allow delete: if false;
+    }
+
+    // Everything else is server-only.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

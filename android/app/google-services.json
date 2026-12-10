@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "485185107766",
+    "firebase_url": "https://gilead-serverless-default-rtdb.firebaseio.com",
+    "project_id": "gilead-serverless",
+    "storage_bucket": "gilead-serverless.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:485185107766:android:be93cd719ab00eebc86597",
+        "android_client_info": {
+          "package_name": "com.gileadHealthcareServices.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "485185107766-cvo83puuhgdnkkef4kl8hqmd7r6ajs88.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhtlJ39B6VSJlwzLRmR9aE1a260Ne-XE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "485185107766-cvo83puuhgdnkkef4kl8hqmd7r6ajs88.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "485185107766-cd1bmqut5pfvjukor9fpapnhevb0fvvs.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.gileadHealthcareServices.app"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

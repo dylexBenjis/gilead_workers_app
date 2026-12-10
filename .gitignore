@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# secrets (keep .env.example)
+.env
+.env.local
+.env*.local
+
+# Firebase
+.firebase/
+firebase-debug.log
+firestore-debug.log
+
+# Capacitor Android build files
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+
+# Capacitor iOS build files
+ios/App/Pods/
+ios/App/build/
+ios/App/App/public/
+ios/DerivedData/
+
+# OS / editor
+.DS_Store
+*.log
